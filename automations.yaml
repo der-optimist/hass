@@ -1178,71 +1178,84 @@
   condition: []
   action:
     - choose:
-      - conditions:
-        - condition: trigger
-          id: wm_ended
-        - condition: state
-          entity_id: binary_sensor.0x00158d00049ff9dd_contact
-          state: "off"
-        sequence:
-        - service: timer.start
-          target:
-            entity_id: timer.wm_door_delay
-          data:
-            duration: '00:00:10'
-      - conditions:
-        - condition: trigger
-          id: wm_door_delay_finished
-        - condition: state
-          entity_id: binary_sensor.0x00158d00049ff9dd_contact
-          state: "off"
-        sequence:
-        - service: timer.start
-          target:
-            entity_id: timer.wm_reminder
-          data:
-            duration: '01:00:00'
-        - service: input_boolean.turn_on
-          target:
-            entity_id: input_boolean.reminder_wm
-      - conditions:
-        - condition: trigger
-          id: wm_reminder
-        sequence:
-        - service: notify.send_message
-          data:
-            message: 'Waschmaschine ist seit einer Stunde fertig'
-            entity_id: notify.telegram_bot_726480700_597362436
-        - service: notify.send_message
-          data:
-            message: 'Waschmaschine ist seit einer Stunde fertig'
-            entity_id: notify.telegram_bot_726480700_507573222
-      - conditions:
-        - condition: trigger
-          id: wm_opened
-        sequence:
-        - service: input_boolean.turn_off
-          target:
-            entity_id: input_boolean.reminder_wm
-        - service: timer.cancel
-          target:
-            entity_id: timer.wm_reminder
-        - service: timer.cancel
-          target:
-            entity_id: timer.wm_door_delay
-      - conditions:
-        - condition: trigger
-          id: wm_run
-        sequence:
-        - service: input_boolean.turn_off
-          target:
-            entity_id: input_boolean.reminder_wm
-        - service: timer.cancel
-          target:
-            entity_id: timer.wm_reminder
-        - service: timer.cancel
-          target:
-            entity_id: timer.wm_door_delay
+        - conditions:
+            - condition: trigger
+              id: wm_ended
+            - condition: state
+              entity_id: binary_sensor.0x00158d00049ff9dd_contact
+              state: "off"
+          sequence:
+            - service: timer.start
+              target:
+                entity_id: timer.wm_door_delay
+              data:
+                duration: '00:00:10'
+        - conditions:
+            - condition: trigger
+              id: wm_door_delay_finished
+            - condition: state
+              entity_id: binary_sensor.0x00158d00049ff9dd_contact
+              state: "off"
+          sequence:
+            - service: timer.start
+              target:
+                entity_id: timer.wm_reminder
+              data:
+                duration: '01:00:00'
+            - service: input_boolean.turn_on
+              target:
+                entity_id: input_boolean.reminder_wm
+        - conditions:
+            - condition: trigger
+              id: wm_reminder
+          sequence:
+            - variables:
+                m_home: "{{ is_state('device_tracker.pixel_8a', 'home') }}"
+                j_home: "{{ is_state('device_tracker.pixel_8a_2', 'home') }}"
+                m_last: "{{ states.device_tracker.pixel_8a.last_changed | default(as_datetime(0), true) }}"
+                j_last: "{{ states.device_tracker.pixel_8a_2.last_changed | default(as_datetime(0), true) }}"
+                empfaenger: >-
+                  {% if m_home and j_home %}
+                    {{ ['notify.telegram_bot_726480700_597362436', 'notify.telegram_bot_726480700_507573222'] }}
+                  {% elif m_home %}
+                    {{ ['notify.telegram_bot_726480700_597362436'] }}
+                  {% elif j_home %}
+                    {{ ['notify.telegram_bot_726480700_507573222'] }}
+                  {% elif m_last >= j_last %}
+                    {{ ['notify.telegram_bot_726480700_597362436'] }}
+                  {% else %}
+                    {{ ['notify.telegram_bot_726480700_507573222'] }}
+                  {% endif %}
+            - service: notify.send_message
+              data:
+                message: 'Waschmaschine ist seit einer Stunde fertig'
+                entity_id: "{{ empfaenger }}"
+        - conditions:
+            - condition: trigger
+              id: wm_opened
+          sequence:
+            - service: input_boolean.turn_off
+              target:
+                entity_id: input_boolean.reminder_wm
+            - service: timer.cancel
+              target:
+                entity_id: timer.wm_reminder
+            - service: timer.cancel
+              target:
+                entity_id: timer.wm_door_delay
+        - conditions:
+            - condition: trigger
+              id: wm_run
+          sequence:
+            - service: input_boolean.turn_off
+              target:
+                entity_id: input_boolean.reminder_wm
+            - service: timer.cancel
+              target:
+                entity_id: timer.wm_reminder
+            - service: timer.cancel
+              target:
+                entity_id: timer.wm_door_delay
       default: []
 #
 ###############################################
@@ -1270,43 +1283,56 @@
   condition: []
   action:
     - choose:
-      - conditions:
-        - condition: trigger
-          id: dryer_ended
-        - condition: state
-          entity_id: binary_sensor.trockner_ist_geleert
-          state: 'off'
-        sequence:
-        - service: timer.start
-          target:
-            entity_id: timer.dryer_reminder
-          data:
-            duration: '02:00:00'
-        - service: input_boolean.turn_on
-          target:
-            entity_id: input_boolean.reminder_dryer
-      - conditions:
-        - condition: trigger
-          id: dryer_reminder
-        sequence:
-        - service: notify.send_message
-          data:
-            message: 'Trockner ist seit 2 Stunden fertig'
-            entity_id: notify.telegram_bot_726480700_597362436
-        - service: notify.send_message
-          data:
-            message: 'Trockner ist seit 2 Stunden fertig'
-            entity_id: notify.telegram_bot_726480700_507573222
-      - conditions:
-        - condition: trigger
-          id: dryer_opened
-        sequence:
-        - service: input_boolean.turn_off
-          target:
-            entity_id: input_boolean.reminder_dryer
-        - service: timer.cancel
-          target:
-            entity_id: timer.dryer_reminder
+        - conditions:
+            - condition: trigger
+              id: dryer_ended
+            - condition: state
+              entity_id: binary_sensor.trockner_ist_geleert
+              state: 'off'
+          sequence:
+            - service: timer.start
+              target:
+                entity_id: timer.dryer_reminder
+              data:
+                duration: '02:00:00'
+            - service: input_boolean.turn_on
+              target:
+                entity_id: input_boolean.reminder_dryer
+        - conditions:
+            - condition: trigger
+              id: dryer_reminder
+          sequence:
+            - variables:
+                m_home: "{{ is_state('device_tracker.pixel_8a', 'home') }}"
+                j_home: "{{ is_state('device_tracker.pixel_8a_2', 'home') }}"
+                m_last: "{{ states.device_tracker.pixel_8a.last_changed | default(as_datetime(0), true) }}"
+                j_last: "{{ states.device_tracker.pixel_8a_2.last_changed | default(as_datetime(0), true) }}"
+                empfaenger: >-
+                  {% if m_home and j_home %}
+                    {{ ['notify.telegram_bot_726480700_597362436', 'notify.telegram_bot_726480700_507573222'] }}
+                  {% elif m_home %}
+                    {{ ['notify.telegram_bot_726480700_597362436'] }}
+                  {% elif j_home %}
+                    {{ ['notify.telegram_bot_726480700_507573222'] }}
+                  {% elif m_last >= j_last %}
+                    {{ ['notify.telegram_bot_726480700_597362436'] }}
+                  {% else %}
+                    {{ ['notify.telegram_bot_726480700_507573222'] }}
+                  {% endif %}
+            - service: notify.send_message
+              data:
+                message: 'Trockner ist seit 2 Stunden fertig'
+                entity_id: "{{ empfaenger }}"
+        - conditions:
+            - condition: trigger
+              id: dryer_opened
+          sequence:
+            - service: input_boolean.turn_off
+              target:
+                entity_id: input_boolean.reminder_dryer
+            - service: timer.cancel
+              target:
+                entity_id: timer.dryer_reminder
       default: []
 #
 ###############################################
