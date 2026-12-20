@@ -5,7 +5,7 @@
   id: 'knx_relative_dimming_stehlampe_wz'
   description: ''
   use_blueprint:
-    path: /config/blueprints/knx_relative_dimming_farmio.yaml
+    path: farmio/knx_relative_dimming_farmio.yaml
     input:
       target_lights:
         entity_id: light.0x00158d000502f589
@@ -21,7 +21,7 @@
   id: 'knx_relative_dimming_kugellampe_sz'
   description: ''
   use_blueprint:
-    path: /config/blueprints/knx_relative_dimming_farmio.yaml
+    path: farmio/knx_relative_dimming_farmio.yaml
     input:
       target_lights:
         entity_id: light.0x680ae2fffee9df98
@@ -37,7 +37,7 @@
   id: 'knx_relative_dimming_stehlampe_lea'
   description: ''
   use_blueprint:
-    path: /config/blueprints/knx_relative_dimming_farmio.yaml
+    path: farmio/knx_relative_dimming_farmio.yaml
     input:
       target_lights:
         entity_id: light.0x680ae2fffeeb9221
@@ -53,7 +53,7 @@
   id: 'knx_relative_dimming_stehlampe_lara'
   description: ''
   use_blueprint:
-    path: /config/blueprints/knx_relative_dimming_farmio.yaml
+    path: farmio/knx_relative_dimming_farmio.yaml
     input:
       target_lights:
         entity_id: light.0x00158d000344670b
@@ -69,7 +69,7 @@
   id: 'knx_relative_dimming_panel_arbeitszimmer'
   description: ''
   use_blueprint:
-    path: /config/blueprints/knx_relative_dimming_farmio.yaml
+    path: farmio/knx_relative_dimming_farmio.yaml
     input:
       target_lights:
         entity_id: light.ikea_panel_arbeitszimmer_esphome
@@ -85,7 +85,7 @@
   id: 'knx_relative_dimming_decke_gz'
   description: ''
   use_blueprint:
-    path: /config/blueprints/knx_relative_dimming_farmio.yaml
+    path: farmio/knx_relative_dimming_farmio.yaml
     input:
       target_lights:
         entity_id: light.0x00158d0003418897
@@ -101,7 +101,7 @@
   id: 'knx_relative_dimming_wandlichter_terrasse_sw'
   description: ''
   use_blueprint:
-    path: /config/blueprints/knx_relative_dimming_farmio.yaml
+    path: farmio/knx_relative_dimming_farmio.yaml
     input:
       target_lights:
         entity_id: light.esp_wemos_d1_7_dimmer_3
@@ -117,7 +117,7 @@
   id: 'knx_relative_dimming_wandlichter_terrasse_ww'
   description: ''
   use_blueprint:
-    path: /config/blueprints/knx_relative_dimming_farmio.yaml
+    path: farmio/knx_relative_dimming_farmio.yaml
     input:
       target_lights:
         entity_id: light.esp_wemos_d1_7_dimmer_2
