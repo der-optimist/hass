@@ -117,7 +117,7 @@ automation:
     trace:
       stored_traces: 10
     use_blueprint:
-      path: /config/blueprints/light_automation.yaml
+      path: custom/light_automation.yaml
       input:
         light_entity: light.0x00158d0003418897
         automation_switch: input_boolean.automation_switch_light_o_gz_deckenlicht

@@ -89,7 +89,7 @@ automation:
     trace:
       stored_traces: 5
     use_blueprint:
-      path: /config/blueprints/light_automation.yaml
+      path: custom/light_automation.yaml
       input:
         light_entity: light.0x00158d000501c37c
         automation_switch: input_boolean.automation_switch_light_a_ga_leuchtwuerfel_ecke_gross
