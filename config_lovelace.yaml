@@ -7,41 +7,40 @@ dashboards:
     icon: mdi:view-dashboard
     show_in_sidebar: true
 resources:
-  - url: /hacsfiles/lovelace-card-tools/card-tools.js
+  - url: /local/community/lovelace-card-tools/card-tools.js
     type: module
-  - url: /hacsfiles/lovelace-layout-card/layout-card.js
+  - url: /local/community/lovelace-layout-card/layout-card.js
     type: module
-  - url: /hacsfiles/lovelace-slider-entity-row/slider-entity-row.js
+  - url: /local/community/lovelace-slider-entity-row/slider-entity-row.js
     type: module 
-  - url: /hacsfiles/mini-graph-card/mini-graph-card-bundle.js
+  - url: /local/community/mini-graph-card/mini-graph-card-bundle.js
     type: module
-  - url: /hacsfiles/lovelace-card-mod/card-mod.js
+  - url: /local/community/lovelace-card-mod/card-mod.js
     type: module
-  - url: /hacsfiles/lovelace-auto-entities/auto-entities.js
+  - url: /local/community/lovelace-auto-entities/auto-entities.js
     type: module
-  - url: /hacsfiles/lovelace-hui-element/hui-element.js
+  - url: /local/community/lovelace-hui-element/hui-element.js
     type: module
-  - url: /hacsfiles/rgb-light-card/card.js
+  - url: /local/community/rgb-light-card/card.js
     type: module
-  - url: /hacsfiles/numberbox-card/numberbox-card.js
+  - url: /local/community/numberbox-card/numberbox-card.js
     type: module
-  - url: /hacsfiles/lovelace-template-entity-row/template-entity-row.js
+  - url: /local/community/lovelace-template-entity-row/template-entity-row.js
     type: module
-  - url: /hacsfiles/apexcharts-card/apexcharts-card.js
+  - url: /local/community/apexcharts-card/apexcharts-card.js
     type: module
-  - url: /hacsfiles/home-assistant-sun-card/home-assistant-sun-card.js
+  - url: /local/community/home-assistant-sun-card/home-assistant-sun-card.js
     type: module
-  - url: /hacsfiles/power-wheel-card/power-wheel-card.js
+  - url: /local/community/power-wheel-card/power-wheel-card.js
     type: module
-  - url: /hacsfiles/ha-knx-uf-iconset/ha-knx-uf-iconset.js
+  - url: /local/community/ha-knx-uf-iconset/ha-knx-uf-iconset.js
     type: module
-  - url: /hacsfiles/swipe-card/swipe-card.js
+  - url: /local/community/swipe-card/swipe-card.js
     type: module
-  - url: /hacsfiles/mini-media-player/mini-media-player-bundle.js
+  - url: /local/community/mini-media-player/mini-media-player-bundle.js
     type: module
-  - url: /hacsfiles/vertical-stack-in-card/vertical-stack-in-card.js
+  - url: /local/community/vertical-stack-in-card/vertical-stack-in-card.js
     type: module
-  - url: /hacsfiles/lovelace-horizon-card/lovelace-horizon-card.js
-
+  - url: /local/community/lovelace-horizon-card/lovelace-horizon-card.js
     type: module
 
