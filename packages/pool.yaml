@@ -207,6 +207,7 @@ automation:
           - service: notify.send_message
             data:
               message: 'Chlorinator läuft nicht'
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
   - id: '2825ff19-21fc-4e2a-bdf5-910e18de87ec'
     alias: Pool - Auto-Starte Chlorinator
@@ -232,6 +233,7 @@ automation:
       - service: notify.send_message
         data:
           message: 'Habe den Chlorinator gestartet'
+        target:
           entity_id: notify.telegram_bot_726480700_507573222
       - service: automation.turn_off
         target:
@@ -288,6 +290,7 @@ automation:
       - service: notify.send_message
         data:
           message: 'Habe Chlorinator Sonderschicht gestartet'
+        target:
           entity_id: notify.telegram_bot_726480700_507573222
   - id: 'd431661c-bc02-447b-bbda-8df1d72afedc'
     alias: Pool - Heizung vergessen
@@ -328,6 +331,7 @@ automation:
           - service: notify.send_message
             data:
               message: 'Pool heizt noch, aber der Schalter, dass die Pool-Heizung auch mit Bezahlstrom laufen soll, ist ja auch gedrückt'
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
   - id: 'e174e01b-f336-4100-a4fb-30b2c253dad1'
     alias: Pool - Heizung automatisch

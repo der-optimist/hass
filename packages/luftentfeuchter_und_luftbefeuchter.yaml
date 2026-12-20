@@ -134,6 +134,7 @@ automation:
           - service: notify.send_message
             data:
               message: 'Tank Luftentfeuchter Waschküche ist voll'
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
         - conditions:
           - condition: trigger
@@ -200,6 +201,7 @@ automation:
           - service: notify.send_message
             data:
               message: 'Tank Luftentfeuchter Speis ist voll'
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
         - conditions:
           - condition: trigger
@@ -248,6 +250,7 @@ automation:
           - service: notify.send_message
             data:
               message: 'Tank Luftentfeuchter Partyraum ist voll'
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
         - conditions:
           - condition: trigger
@@ -293,6 +296,7 @@ automation:
           - service: notify.send_message
             data:
               message: 'Luftbefeuchter Wohnzimmer ist leer'
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
         - conditions:
           - condition: trigger

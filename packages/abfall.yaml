@@ -147,6 +147,7 @@ automation:
               - service: notify.send_message
                 data:
                   message: 'Morgen ist Restmüll'
+                target:
                   entity_id: notify.telegram_bot_726480700_507573222
             default: []
           - choose:
@@ -161,6 +162,7 @@ automation:
               - service: notify.send_message
                 data:
                   message: 'Morgen ist Biotonne'
+                target:
                   entity_id: notify.telegram_bot_726480700_507573222
             default: []
           - choose:
@@ -175,6 +177,7 @@ automation:
               - service: notify.send_message
                 data:
                   message: 'Morgen ist Papiertonne'
+                target:
                   entity_id: notify.telegram_bot_726480700_507573222
             default: []
           - choose:
@@ -189,6 +192,7 @@ automation:
               - service: notify.send_message
                 data:
                   message: 'Morgen ist Gelbe Tonne'
+                target:
                   entity_id: notify.telegram_bot_726480700_507573222
             default: []
         - conditions:

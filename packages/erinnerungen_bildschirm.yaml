@@ -237,6 +237,7 @@ automation:
           - service: notify.send_message
             data:
               message: 'Alle vorgesehenen Erinnerungen Bildschirm sind belegt! Neue werden nicht angelegt. Bitte mal was erledigen...'
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
         - conditions:
           - condition: trigger

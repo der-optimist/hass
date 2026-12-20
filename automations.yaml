@@ -170,6 +170,7 @@
       data:
         title: NAS Plattenplatz
         message: '{{ trigger.event.data.msg }}'
+      target:
         entity_id: notify.telegram_bot_726480700_507573222
   mode: queued
 #
@@ -328,6 +329,7 @@
           - service: notify.send_message
             data:
               message: Heizung Partyraum vorne ist noch an
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
           - delay:
               hours: 2
@@ -361,6 +363,7 @@
           - service: notify.send_message
             data:
               message: Heizung Partyraum hinten ist noch an
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
           - delay:
               hours: 2
@@ -388,6 +391,7 @@
           - service: notify.send_message
             data:
               message: Batterie Hochzeitsbild ist leer
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
           - delay:
               hours: 8
@@ -879,6 +883,7 @@
         - service: notify.send_message
           data:
             message: Probe-Bewegungsalarm
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
       - conditions:
         - condition: trigger
@@ -891,6 +896,7 @@
         - service: notify.send_message
           data:
             message: Probe-Bewegungsalarm
+          target:
             entity_id: notify.telegram_bot_726480700_597362436
       - conditions:
         - condition: trigger
@@ -905,6 +911,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Tür Lara
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -915,6 +922,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Tür Lara
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       - conditions:
@@ -930,6 +938,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Tür Lea
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -940,6 +949,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Tür Lea
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       - conditions:
@@ -955,6 +965,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Flur OG
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -965,6 +976,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Flur OG
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       - conditions:
@@ -980,6 +992,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Treppe oben
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -990,6 +1003,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Treppe oben
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       - conditions:
@@ -1005,6 +1019,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Treppe unten
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -1015,6 +1030,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Treppe unten
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       - conditions:
@@ -1030,6 +1046,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Flur EG
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -1040,6 +1057,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Flur EG
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       - conditions:
@@ -1055,6 +1073,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Garderobe
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -1065,6 +1084,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Garderobe
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       - conditions:
@@ -1080,6 +1100,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Haustür
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -1090,6 +1111,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Haustür
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       - conditions:
@@ -1105,6 +1127,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Schlafzimmer Gang
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -1115,6 +1138,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Schlafzimmer Gang
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       - conditions:
@@ -1130,6 +1154,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Kellertreppe
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
         - choose:
           - conditions:
@@ -1140,6 +1165,7 @@
             - service: notify.send_message
               data:
                 message: Bewegung! => Kellertreppe
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: []
       default: []
@@ -1229,6 +1255,7 @@
             - service: notify.send_message
               data:
                 message: 'Waschmaschine ist seit einer Stunde fertig'
+              target:
                 entity_id: "{{ empfaenger }}"
         - conditions:
             - condition: trigger
@@ -1322,6 +1349,7 @@
             - service: notify.send_message
               data:
                 message: 'Trockner ist seit 2 Stunden fertig'
+              target:
                 entity_id: "{{ empfaenger }}"
         - conditions:
             - condition: trigger
@@ -1370,6 +1398,7 @@
             - service: notify.send_message
               data:
                 message: 'Wasserventil konnte nicht bewegt werden, da noch jemand im Bad EG unterwegs war'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
           - conditions:
             - condition: state
@@ -1379,6 +1408,7 @@
             - service: notify.send_message
               data:
                 message: 'Wasserventil konnte nicht bewegt werden, da noch jemand im WC unterwegs war'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
           - conditions:
             - condition: state
@@ -1388,6 +1418,7 @@
             - service: notify.send_message
               data:
                 message: 'Wasserventil konnte nicht bewegt werden, da noch jemand in der Küche unterwegs war'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
           - conditions:
             - condition: state
@@ -1397,6 +1428,7 @@
             - service: notify.send_message
               data:
                 message: 'Wasserventil konnte nicht bewegt werden, da noch jemand im Bad OG unterwegs war'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
           - conditions:
             - condition: state
@@ -1406,6 +1438,7 @@
             - service: notify.send_message
               data:
                 message: 'Wasserventil konnte nicht bewegt werden, da die Waschmaschine läuft'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
           - conditions:
             - condition: numeric_state
@@ -1415,6 +1448,7 @@
             - service: notify.send_message
               data:
                 message: 'Wasserventil konnte nicht bewegt werden, da die Spülmaschine läuft'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
           default: 
           - service: switch.turn_off
@@ -1428,6 +1462,7 @@
           - service: notify.send_message
             data:
               message: 'Wasserventil wöchentlich zu'
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
       - conditions:
         - condition: trigger
@@ -1439,6 +1474,7 @@
         - service: notify.send_message
           data:
             message: 'Wasserventil wieder auf'
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
       default: []
 #
@@ -1638,6 +1674,7 @@
     - service: notify.send_message
       data:
         message: 'KNX unavailable'
+      target:
         entity_id: notify.telegram_bot_726480700_507573222
 #
 ###############################################
@@ -2018,10 +2055,12 @@
         - service: notify.send_message
           data:
             message: 'Gewitter! Ich nehme TV, Mixi, Lüftung, Waschmaschine und Trockner jetzt den Strom'
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
         - service: notify.send_message
           data:
             message: 'Gewitter! Ich nehme TV, Mixi, Lüftung, Waschmaschine und Trockner jetzt den Strom'
+          target:
             entity_id: notify.telegram_bot_726480700_597362436
         - choose:
           - conditions:
@@ -2032,10 +2071,12 @@
             - service: notify.send_message
               data:
                 message: 'TV ist wohl grad an. Den lasse ich an'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
             - service: notify.send_message
               data:
                 message: 'TV ist wohl grad an. Den lasse ich an'
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: 
           - service: switch.turn_off
@@ -2050,10 +2091,12 @@
             - service: notify.send_message
               data:
                 message: 'Mixi ist wohl grad an. Den lasse ich an'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
             - service: notify.send_message
               data:
                 message: 'Mixi ist wohl grad an. Den lasse ich an'
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: 
           - service: switch.turn_off
@@ -2068,10 +2111,12 @@
             - service: notify.send_message
               data:
                 message: 'Waschmaschine ist wohl grad an. Die lasse ich an'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
             - service: notify.send_message
               data:
                 message: 'Waschmaschine ist wohl grad an. Die lasse ich an'
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: 
           - service: switch.turn_off
@@ -2086,10 +2131,12 @@
             - service: notify.send_message
               data:
                 message: 'Trockner läuft wohl gerade. Den lasse ich an'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
             - service: notify.send_message
               data:
                 message: 'Trockner läuft wohl gerade. Den lasse ich an'
+              target:
                 entity_id: notify.telegram_bot_726480700_597362436
           default: 
           - service: switch.turn_off
@@ -2105,10 +2152,12 @@
         - service: notify.send_message
           data:
             message: 'Gewitter ist wohl vorbei, gut. Ich geb TV, Mixi, Lüftung, Waschmaschine und Trockner jetzt wieder Strom'
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
         - service: notify.send_message
           data:
             message: 'Gewitter ist wohl vorbei, gut. Ich geb TV, Mixi, Lüftung, Waschmaschine und Trockner jetzt wieder Strom'
+          target:
             entity_id: notify.telegram_bot_726480700_597362436
         - service: switch.turn_on
           target:
@@ -2156,10 +2205,12 @@
         - service: notify.send_message
           data:
             message: 'Gewitter automatisch erkannt. Drücke jetzt den Gewitter-Knopf für euch'
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
         - service: notify.send_message
           data:
             message: 'Gewitter automatisch erkannt. Drücke jetzt den Gewitter-Knopf für euch'
+          target:
             entity_id: notify.telegram_bot_726480700_597362436
         - service: input_boolean.turn_on
           target:
@@ -2174,10 +2225,12 @@
         - service: notify.send_message
           data:
             message: 'Keine Blitze mehr im Umkreis von 30km. Schalte jetzt den Gewitter-Knopf für euch aus'
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
         - service: notify.send_message
           data:
             message: 'Keine Blitze mehr im Umkreis von 30km. Schalte jetzt den Gewitter-Knopf für euch aus'
+          target:
             entity_id: notify.telegram_bot_726480700_597362436
         - service: input_boolean.turn_off
           target:
@@ -2318,7 +2371,7 @@
         sequence:
         - service: telegram_bot.send_message
           data:
-            chat_id: "{{ trigger.event.data.user_id }}"
+            target: "{{ trigger.event.data.user_id }}"
             parse_mode: markdown
             message: >
               *Preise Diesel*
@@ -2356,7 +2409,7 @@
         sequence:
         - service: telegram_bot.send_message
           data:
-            chat_id: "{{ trigger.event.data.user_id }}"
+            target: "{{ trigger.event.data.user_id }}"
             parse_mode: markdown
             message: >
               *Preise E10*
@@ -2394,7 +2447,7 @@
         sequence:
         - service: telegram_bot.send_message
           data:
-            chat_id: "{{ trigger.event.data.user_id }}"
+            target: "{{ trigger.event.data.user_id }}"
             parse_mode: markdown
             message: >
               *Preise Super*
@@ -2432,7 +2485,7 @@
         sequence:
         - service: telegram_bot.send_message
           data:
-            chat_id: "{{ trigger.event.data.user_id }}"
+            target: "{{ trigger.event.data.user_id }}"
             parse_mode: markdown
             message: >
               *Preise E10*
@@ -2466,7 +2519,7 @@
                 {{ states('sensor.esso_wangener_str_94_super_e10') | replace('unknown','--- ') }}€ Esso ({{ states('binary_sensor.esso_wangener_str_94_status') | bool(none) | iif('offen','geschlossen','unbekannt') }})
         - service: telegram_bot.send_message
           data:
-            chat_id: "{{ trigger.event.data.user_id }}"
+            target: "{{ trigger.event.data.user_id }}"
             parse_mode: markdown
             message: >
               *Preise Super*
@@ -2500,7 +2553,7 @@
                 {{ states('sensor.esso_wangener_str_94_super') | replace('unknown','--- ') }}€ Esso ({{ states('binary_sensor.esso_wangener_str_94_status') | bool(none) | iif('offen','geschlossen','unbekannt') }})
         - service: telegram_bot.send_message
           data:
-            chat_id: "{{ trigger.event.data.user_id }}"
+            target: "{{ trigger.event.data.user_id }}"
             parse_mode: markdown
             message: >
               *Preise Diesel*
@@ -2583,6 +2636,7 @@
             - service: notify.send_message
               data:
                 message: 'Flur-Alarm ist jetzt an'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
           - conditions:
             - condition: state
@@ -2599,7 +2653,7 @@
         sequence:
         - service: telegram_bot.send_message
           data:
-            chat_id: "{{ trigger.event.data.user_id }}"
+            target: "{{ trigger.event.data.user_id }}"
             parse_mode: markdown
             message: >      
               Außen gemessen: {{ states('sensor.temp_aussen') | round(1) }} °C
@@ -2860,6 +2914,7 @@
         - service: notify.send_message
           data:
             message: "{{ message }}"
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
       - conditions:
         - condition: trigger
@@ -2871,6 +2926,7 @@
         - service: notify.send_message
           data:
             message: "{{ message }}"
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
 #
 ###############################################
@@ -3197,6 +3253,7 @@
           - service: notify.send_message
             data:
               message: Batterie Nuki-Schloss ist leer
+            target:
               entity_id: notify.telegram_bot_726480700_507573222
           - delay:
               hours: 8
