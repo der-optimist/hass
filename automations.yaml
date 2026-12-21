@@ -2618,6 +2618,7 @@
               {%- else -%}
                 {{ 'seit ' + delta | int | timestamp_custom('%H h %M min. %S sec.', false) }}
               {%- endif -%}
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
       - conditions:
         - condition: trigger
@@ -2646,6 +2647,7 @@
             - service: notify.send_message
               data:
                 message: 'Flur-Alarm ist jetzt aus'
+              target:
                 entity_id: notify.telegram_bot_726480700_507573222
       - conditions:
         - condition: trigger
@@ -2972,8 +2974,9 @@
           id: daily
         sequence:
         - service: notify.send_message
-          data:
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
+          data:
             message: >-
               Stromverbrauch gestern:
 
@@ -3038,8 +3041,9 @@
             {{ now().day == 1 }}
         sequence:
         - service: notify.send_message
-          data:
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
+          data:
             message: >-
               Stromverbrauch letzter Monat:
 
@@ -3104,8 +3108,9 @@
             {{ (now().day == 1) and (now().month == 1) }}
         sequence:
         - service: notify.send_message
-          data:
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
+          data:
             message: >-
               Stromverbrauch letztes Kalenderjahr:
 
@@ -3172,8 +3177,9 @@
             {{ (now().day == 1) and (now().month == 7) }}
         sequence:
         - service: notify.send_message
-          data:
+          target:
             entity_id: notify.telegram_bot_726480700_507573222
+          data:
             message: >-
               Stromverbrauch letztes Winterjahr:
 
